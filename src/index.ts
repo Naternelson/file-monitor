@@ -38,6 +38,7 @@ async function ingestOne(
   );
   if (!stable) return;
 
+  console.log(`Ingesting ${filepath}`);
   const stagedPath = await stageCopy(filepath, CONFIG.stagingDir);
   const hash = await sha256File(stagedPath);
 
